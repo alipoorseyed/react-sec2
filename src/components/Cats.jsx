@@ -1,11 +1,21 @@
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, use, useContext } from "react";
 import axios from "axios";
 import { CircleLoader } from "react-spinners";
-
+import CatCard from "./CatCard";
+import { UserContext } from "../context/UserContext";
+import { ThemeContext } from "../context/ThemeContext";
+import { Link } from "react-router";
 export default function Cats() {
   const [cats, setCats] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [name , setName] = useState("");
+  const {user , setUser} = useContext(UserContext);
+  const {theme , toggleTheme} = useContext(ThemeContext);
+  console.log(theme);
+  
+
+
 
   function handleClick(id) {
     window.location.href = `https://codekeep.ir/${id}`;
@@ -46,15 +56,15 @@ export default function Cats() {
       <div className="h-screen bg-gray-300 flex justify-start content-start p-4 gap-4 flex-wrap">
         {cats.map((element) => {
           return (
-            <div
-              onClick={() => handleClick(element.id)}
-              className="bg-white p-4 border-2 border-amber-200 w-1/5 max-w-[24%] grow flex flex-col justify-start items-center"
-            >
-              <img className="w-30 h-32" src={element.url} alt="" />
-              <p className="text-xl font-bold text-black/70 ">{element.id}</p>
-            </div>
+            <CatCard theme={theme} children={<CatCard handleClick={handleClick} id={element.id} url={element.url} />} handleClick={handleClick} id={element.id} url={element.url} />
           );
         })}
+        <input onChange={(e) => setName(e.target.value)} className="bg-gray-200 p-4 w-40 h-4" type="text" placeholder="نام را وارد کنید" />
+        <button onClick={() => setUser(({nameFamily: name}))} className="bg-green-500 p-4 text-white">تایید</button>
+        <button onClick={toggleTheme}>
+          {theme === "light" ? "تاریک" : "روشن"}
+        </button>
+        <a href={"/"}>رفتن به صفحه اصلی</a>
       </div>
     );
   }

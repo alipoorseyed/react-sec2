@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazir";
+  src: url("/Vazir.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Palette */
+  --color-paper: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #1e2b2f;
+  --color-muted: #62727a;
+  --color-line: #e1e8e6;
+  --color-accent: #3f7f78;
+  --color-accent-soft: #e3efec;
+
+  /* Type */
+  --font-vazir: "Vazir", sans-serif;
+
+  --text-display: clamp(2.5rem, 1.9rem + 3.2vw, 4.25rem);
+  --text-display--line-height: 1.35;
+
+  --text-heading: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-heading--line-height: 1.5;
+
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 2;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 2;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.9;
+
+  /* Shape: one radius for every rounded element on the page */
+  --radius-portfolio: 0.75rem;
+}
+
+/* Base styles are scoped to the portfolio wrapper so nothing leaks into other routes. */
+.portfolio {
+  font-family: var(--font-vazir);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.portfolio :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.portfolio ::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.portfolio [id] {
+  scroll-margin-top: 5rem;
+}
+
+.portfolio .no-scrollbar {
+  scrollbar-width: none;
+}
+
+.portfolio .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth anchor scrolling only while the portfolio page is mounted. */
+html:has(#portfolio-page) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#portfolio-page) {
+    scroll-behavior: auto;
+  }
+}
