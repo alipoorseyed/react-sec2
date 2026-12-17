@@ -16,7 +16,7 @@ export const portfolioData = {
   ],
 
   brand: {
-    label: "علی پورسیّد",
+    label: "علی رضایی",
     href: "#top",
   },
 
